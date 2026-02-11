@@ -1,31 +1,47 @@
-package Objeto;
-class articulo {
-    private String nombre_articulos;
+package restaurante;
+
+public class Articulo {
+    
+    private String nombre;
     private int cantidad;
-    private double precio_por_unidad;
+    private double precioUnidad;
 
-    public articulo(String nombre_articulos, int cantidad, double precio_por_unidad) {
-        this.nombre_articulos=nombre_articulos;
-        this.cantidad=cantidad;
-        this.precio_por_unidad=precio_por_unidad;
+    public Articulo(String nombre, int cantidad, double precioUnidad) {
+        setNombre(nombre); // Reutilizamos el setter para validar
+        setCantidad(cantidad);
+        setPrecioUnidad(precioUnidad);
     }
 
-    public String getnombre_articulos() {
-        return nombre_articulos;
-    }
-
-    public int getcantidad() {
-        return cantidad;
-    }
-
-    public double getprecio_por_unidad() {
-        return precio_por_unidad;
-    }
-
-
-    public void setprecio(double precio_por_unidad) {
-        if (precio_por_unidad > 0) {
-            this.precio_por_unidad = precio_por_unidad;
+    public void setNombre(String nombre) {
+        if (nombre == null) {
+            throw new IllegalArgumentException("El nombre del artículo no puede estar vacío.");
         }
+        this.nombre = nombre;
+    }
+
+    public void setCantidad(int cantidad) {
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad debe ser al menos 1.");
+        }
+        this.cantidad = cantidad;
+    }
+
+    public void setPrecioUnidad(double precioUnidad) {
+        if (precioUnidad < 0) {
+            throw new IllegalArgumentException("El precio no puede ser negativo.");
+        }
+        this.precioUnidad = precioUnidad;
+    }
+
+    // Getters para que la clase Pedido pueda leer los datos
+    public String getNombre() {
+        return nombre; 
+    }
+    public int getCantidad() { 
+        return cantidad; 
+    }
+    public double getPrecioUnidad() { 
+        return precioUnidad; 
     }
 }
+

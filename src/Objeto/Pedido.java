@@ -1,34 +1,39 @@
-package Objeto;
+package restaurante;
 
+public class Pedido {
+    private static int contadorPedidos = 0; // Atributo estático para IDs únicos
+    private int id;
+    private String nombreCliente;
+    private EstadoPedido estado;
+    private Articulo[] listaArticulos;
+    private int numArticulos;
 
-class Pedido {
-    private static int contador_de_pedidos;
+    public Pedido(String nombreCliente) {
 
-    private int idpedido;
-    private String nombre_cliente;
-    private elenum estado;
-    private Articulos[] listado_de_articulos;
-    private int contador_articulos;
-
-    
-    public Pedido(String nombre_cliente) {
-        this.idpedido= ++ contador_de_pedidos;
-        this.nombre_cliente=nombre_cliente;
-        this.estado=elenum.EN_PREPARACION;
-        this.listado_de_articulos= new Articulos[5];
-        this.contador_articulos=0;
+        if (nombreCliente == null) {
+            throw new IllegalArgumentException("El nombre del cliente no puede estar vacío.");
         }
-    // Getters
 
-    public int getidpedido() {
-        return idpedido;
+        this.id = ++contadorPedidos;
+        this.nombreCliente = nombreCliente;
+        this.estado = EstadoPedido.EN_PREPARACION;
+        this.listaArticulos = new Articulo[5]; // Límite de 5 artículos
+        this.numArticulos = 0;
     }
 
-    public String getnombre_cliente() {
-        return nombre_cliente;
-    }
+    // GETTERS 
 
-    public elenum getestado(){
-        return estado;
+    public int getId() { 
+        return id; 
+    }
+    public String getNombreCliente() { 
+        return nombreCliente; 
+    }
+    public EstadoPedido getEstado() { 
+        return estado; 
+    }
+    public int getNumArticulos() { 
+        return numArticulos; 
     }
 }
+    

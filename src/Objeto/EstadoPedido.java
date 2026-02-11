@@ -1,6 +1,9 @@
-package Objeto;
-public enum elenum {
+package restaurante;
+
+    public enum EstadoPedido {
     EN_PREPARACION,
     LISTO_PARA_ENTREGAR,
     ENTREGADO
 }
+
+    
